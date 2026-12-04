@@ -10,7 +10,10 @@ of them decide policy or write output. The decision logic and the
 Stdlib only (tomllib + configparser + re).
 """
 
-from __future__ import annotations
+# Older ruff releases (the one aislop bundles among them) default to a
+# Python target without ``tomllib`` and sort it as third-party, while
+# the pinned hook sorts it as stdlib; no single order satisfies both.
+from __future__ import annotations  # noqa: I001
 
 import configparser
 import re
