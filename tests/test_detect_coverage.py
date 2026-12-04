@@ -44,8 +44,8 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import coverage_config
-import detect_coverage
+import coverage_config  # noqa: E402
+import detect_coverage  # noqa: E402
 
 FIXTURES = REPO_ROOT / ".fixtures"
 
