@@ -77,7 +77,7 @@ jobs:
       - name: "Build Python project"
         id: build
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/python-build-action@aabb16fb68751f7c7d98f3fb32acefa8ff6bc229 # v2.1.6
+        uses: lfreleng-actions/python-build-action@3225e9a582af8d11db6e5053c5c725f681319f70 # v2.2.1
         with:
           path_prefix: "test-python-project"
           tox_build: false
@@ -645,7 +645,7 @@ jobs:
       # exercises the same end-to-end shape consumers actually use.
       - name: "Build python-nss-ng (meson) Py${{ matrix.python-version }}"
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/python-build-action@aabb16fb68751f7c7d98f3fb32acefa8ff6bc229 # v2.1.6
+        uses: lfreleng-actions/python-build-action@3225e9a582af8d11db6e5053c5c725f681319f70 # v2.2.1
         with:
           path_prefix: "python-nss-ng"
           python_version: "${{ matrix.python-version }}"
