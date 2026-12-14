@@ -19,6 +19,7 @@ import configparser
 import re
 import tomllib
 from pathlib import Path
+from typing import cast
 
 # --------------------------------------------------------------------------
 # TOML table lookup
@@ -38,10 +39,10 @@ def _toml_table(data: object, *path: str) -> dict[str, object]:
     for key in path:
         if not isinstance(current, dict):
             return {}
-        current = current.get(key)
+        current = cast(dict[str, object], current).get(key)
     if not isinstance(current, dict):
         return {}
-    return current
+    return cast(dict[str, object], current)
 
 
 # --------------------------------------------------------------------------
@@ -69,7 +70,9 @@ def _addopts_text(addopts: object) -> str:
     uniformly. Any non-string elements are skipped.
     """
     if isinstance(addopts, list):
-        return " ".join(item for item in addopts if isinstance(item, str))
+        return " ".join(
+            item for item in cast(list[object], addopts) if isinstance(item, str)
+        )
     if isinstance(addopts, str):
         return addopts
     return ""
@@ -190,7 +193,9 @@ def problematic_omit_patterns(config_path: Path | None) -> list[str]:
             return []
         omit = _toml_table(data, "tool", "coverage", "run").get("omit")
         if isinstance(omit, list):
-            return _filter([item for item in omit if isinstance(item, str)])
+            return _filter(
+                [item for item in cast(list[object], omit) if isinstance(item, str)]
+            )
         if isinstance(omit, str):
             return _filter([omit])
         return []
@@ -263,7 +268,8 @@ def has_nonempty_coverage_source(config_path: Path | None) -> bool:
         for key in ("source", "source_pkgs"):
             value = run.get(key)
             if isinstance(value, list) and any(
-                isinstance(item, str) and item.strip() for item in value
+                isinstance(item, str) and item.strip()
+                for item in cast(list[object], value)
             ):
                 return True
             if isinstance(value, str) and value.strip():

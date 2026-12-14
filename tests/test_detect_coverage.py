@@ -58,9 +58,9 @@ FIXTURES = REPO_ROOT / ".fixtures"
 def test_toml_table_returns_nested_table() -> None:
     """A fully populated path yields the innermost table."""
     data = {"tool": {"coverage": {"run": {"source": ["mypkg"]}}}}
-    assert coverage_config._toml_table(data, "tool", "coverage", "run") == {
-        "source": ["mypkg"]
-    }
+    assert coverage_config._toml_table(  # pyright: ignore[reportPrivateUsage]  # Intentional direct helper coverage.
+        data, "tool", "coverage", "run"
+    ) == {"source": ["mypkg"]}
 
 
 @pytest.mark.parametrize(
@@ -78,7 +78,12 @@ def test_toml_table_returns_nested_table() -> None:
 )
 def test_toml_table_returns_empty_for_absent_or_scalar(data: dict[str, object]) -> None:
     """Malformed config reads as 'not configured' rather than raising."""
-    assert coverage_config._toml_table(data, "tool", "coverage", "run") == {}
+    assert (
+        coverage_config._toml_table(  # pyright: ignore[reportPrivateUsage]  # Intentional direct helper coverage.
+            data, "tool", "coverage", "run"
+        )
+        == {}
+    )
 
 
 def test_detectors_survive_scalar_where_table_expected(tmp_path: Path) -> None:
