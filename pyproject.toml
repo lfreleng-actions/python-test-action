@@ -13,7 +13,7 @@
 # regression matrix.
 pythonVersion = "3.11"
 pythonPlatform = "All"
-typeCheckingMode = "standard"
+typeCheckingMode = "strict"
 # The repository's own Python: the helper scripts and their tests.
 # These are the directories the pre-commit hook passes, so a bare
 # basedpyright run and an editor's language server analyse the same
